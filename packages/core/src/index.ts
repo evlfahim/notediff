@@ -12,3 +12,4 @@ export function smokeTest(): SmokeResult {
 export * from "./parser";
 export * from "./align";
 export * from "./worddiff";
+export * from "./summary";
