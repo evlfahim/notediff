@@ -39,7 +39,7 @@ notediff diff old.md new.md --fail-on high   # exit 3 if severity is high/critic
 Severity is computed from change volume and heading/code impact (low < medium < high < critical). The gate is checked before the diff/summary is printed, so CI logs stay clean.
 
 ## Obsidian plugin
-A skeleton plugin lives in `plugins/obsidian/` and imports `@notediff/core`.
+The plugin lives in `plugins/obsidian/` and imports `@notediff/core`.
 
 ```sh
 pnpm --filter @notediff/obsidian-plugin build   # bundles main.js via esbuild
@@ -47,6 +47,11 @@ pnpm --filter @notediff/obsidian-plugin build   # bundles main.js via esbuild
 
 To install: copy `plugins/obsidian/main.js`, `manifest.json`, and `styles.css`
 into your vault's `.obsidian/plugins/notediff/` folder and enable it in Settings → Community plugins.
+
+Usage: open a note, run the command **NoteDiff: Diff current note against a chosen previous version**
+(Command palette). A fuzzy picker lists vault notes; pick the previous version. The diff report
+renders in a modal (with a "Save report as note" button) and a Notice shows the summary
+(added/removed/modified counts and severity).
 The plugin adds a command **NoteDiff: Diff current note against previous version**.
 The skeleton reads a sibling `<note>.notediff-baseline.md` file as the previous version; wiring a real previous-version source is tracked in step 11.
 
@@ -54,4 +59,4 @@ The skeleton reads a sibling `<note>.notediff-baseline.md` file as the previous 
 `@notediff/core` is a reusable, UI-agnostic library (`parseMarkdown`, `alignBlocks`, `summarizeAlignment`, `diffMarkdown`, `diffMarkdownReport`, `exportHtml/Markdown/Json`). Build with `pnpm --filter @notediff/core build`.
 
 ## Status
-Steps 1–9 complete (core engine, web UI, export, CLI, severity gate). Step 10: core packaged as a reusable library; Obsidian plugin skeleton added.
+Steps 1–10 complete (core engine, web UI, export, CLI, severity gate, packaged core, Obsidian plugin). Step 11: plugin manifest/styles and the "diff current note against a chosen previous version" command.

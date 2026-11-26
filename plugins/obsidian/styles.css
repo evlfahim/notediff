@@ -1,5 +1,65 @@
 /* NoteDiff plugin styles */
-.notediff-summary {
-  font-family: var(--font-monospace);
-  white-space: pre-wrap;
+.notediff-modal {
+  max-width: 720px;
+  width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.notediff-modal h2 {
+  margin-top: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 8px;
+}
+
+.notediff-report {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 8px;
+  line-height: 1.5;
+}
+
+.notediff-report h1,
+.notediff-report h2,
+.notediff-report h3 {
+  margin-top: 1.2em;
+}
+
+.notediff-report pre {
+  background: var(--background-secondary);
+  border-radius: 6px;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.notediff-report table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.notediff-report th,
+.notediff-report td {
+  border: 1px solid var(--background-modifier-border);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.notediff-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.notediff-footer button {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.notediff-footer button:hover {
+  filter: brightness(1.1);
 }
