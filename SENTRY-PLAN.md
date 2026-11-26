@@ -32,7 +32,7 @@ Obsidian plugin (TypeScript) that imports the same core package; UI reads/writes
 - [x] 4. Implement word-level diffs inside modified blocks, with unit tests
 - [x] 5. Implement the prose summary generator (added/removed/modified sections, counts, severity), with unit tests
 - [x] 6. Build the side-by-side web UI with synchronized scrolling and block highlighting; verify manually on sample fixtures
-- [ ] 7. Add export to HTML, Markdown, and JSON with stable block IDs; verify output with tests
+- [x] 7. Add export to HTML, Markdown, and JSON with stable block IDs; verify output with tests
 - [ ] 8. Add a CLI wrapper (diff/summary/export) with CI-friendly exit codes; test on fixture pairs
 - [ ] 9. Add a breaking-change/severity gate for CI-style use and document exit codes
 - [ ] 10. Package the core as a reusable library and add an Obsidian plugin skeleton that imports it

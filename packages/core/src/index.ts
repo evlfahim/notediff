@@ -13,3 +13,4 @@ export * from "./parser";
 export * from "./align";
 export * from "./worddiff";
 export * from "./summary";
+export * from "./export";
