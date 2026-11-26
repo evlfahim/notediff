@@ -1,0 +1,25 @@
+{
+  "name": "@notediff/cli",
+  "version": "0.1.0",
+  "description": "NoteDiff CLI: diff/summary/export for Markdown files",
+  "type": "module",
+  "bin": {
+    "notediff": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@notediff/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}

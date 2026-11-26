@@ -1,4 +1,4 @@
-import type { Block } from "./parser";
+import type { Block } from "./parser.js";
 
 export type AlignmentKind = "equal" | "modified" | "added" | "removed";
 

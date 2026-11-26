@@ -1,7 +1,7 @@
-import type { AlignmentEntry, AlignmentResult } from "./align";
-import type { Block } from "./parser";
-import { diffWords, type WordDiff } from "./worddiff";
-import type { SummaryResult } from "./summary";
+import type { AlignmentEntry, AlignmentResult } from "./align.js";
+import type { Block } from "./parser.js";
+import { diffWords, type WordDiff } from "./worddiff.js";
+import type { SummaryResult } from "./summary.js";
 
 export interface ExportMeta {
   title?: string;

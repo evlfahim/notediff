@@ -1,5 +1,5 @@
-import type { AlignmentEntry, AlignmentResult } from "./align";
-import type { Block } from "./parser";
+import type { AlignmentEntry, AlignmentResult } from "./align.js";
+import type { Block } from "./parser.js";
 
 export type Severity = "low" | "medium" | "high" | "critical";
 

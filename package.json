@@ -12,7 +12,8 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "dev": "pnpm --filter @notediff/web dev",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "cli": "pnpm --filter @notediff/cli exec notediff"
   },
   "devDependencies": {
     "typescript": "^5.6.3"
