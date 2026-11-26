@@ -38,5 +38,20 @@ notediff diff old.md new.md --fail-on high   # exit 3 if severity is high/critic
 ```
 Severity is computed from change volume and heading/code impact (low < medium < high < critical). The gate is checked before the diff/summary is printed, so CI logs stay clean.
 
+## Obsidian plugin
+A skeleton plugin lives in `plugins/obsidian/` and imports `@notediff/core`.
+
+```sh
+pnpm --filter @notediff/obsidian-plugin build   # bundles main.js via esbuild
+```
+
+To install: copy `plugins/obsidian/main.js`, `manifest.json`, and `styles.css`
+into your vault's `.obsidian/plugins/notediff/` folder and enable it in Settings → Community plugins.
+The plugin adds a command **NoteDiff: Diff current note against previous version**.
+The skeleton reads a sibling `<note>.notediff-baseline.md` file as the previous version; wiring a real previous-version source is tracked in step 11.
+
+## Core library
+`@notediff/core` is a reusable, UI-agnostic library (`parseMarkdown`, `alignBlocks`, `summarizeAlignment`, `diffMarkdown`, `diffMarkdownReport`, `exportHtml/Markdown/Json`). Build with `pnpm --filter @notediff/core build`.
+
 ## Status
-Steps 1–8 complete (core engine, web UI, export, CLI). Step 9: severity gate added.
+Steps 1–9 complete (core engine, web UI, export, CLI, severity gate). Step 10: core packaged as a reusable library; Obsidian plugin skeleton added.

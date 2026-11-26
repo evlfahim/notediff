@@ -29,3 +29,7 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+
+# Obsidian plugin build output
+plugins/obsidian/main.js
+plugins/obsidian/main.js.map

@@ -1,0 +1,21 @@
+{
+  "name": "@notediff/obsidian-plugin",
+  "version": "0.1.0",
+  "description": "Obsidian plugin wrapping the NoteDiff core engine",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:tsc": "tsc -p tsconfig.json",
+    "dev": "node esbuild.config.mjs"
+  },
+  "dependencies": {
+    "@notediff/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.7.2",
+    "typescript": "^5.6.3"
+  }
+}

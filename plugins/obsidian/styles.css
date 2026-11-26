@@ -1,0 +1,5 @@
+/* NoteDiff plugin styles */
+.notediff-summary {
+  font-family: var(--font-monospace);
+  white-space: pre-wrap;
+}

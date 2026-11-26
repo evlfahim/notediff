@@ -1,0 +1,9 @@
+{
+  "id": "notediff",
+  "name": "NoteDiff",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Side-by-side semantic Markdown diff with plain-English summary",
+  "author": "NoteDiff",
+  "isDesktopOnly": false
+}
