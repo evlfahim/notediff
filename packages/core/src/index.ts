@@ -8,3 +8,5 @@ export interface SmokeResult {
 export function smokeTest(): SmokeResult {
   return { ok: true, message: `NoteDiff core v${NOTEDIFF_VERSION}` };
 }
+
+export * from "./parser";

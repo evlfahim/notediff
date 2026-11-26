@@ -1,0 +1,2 @@
+- 2026-11-26 17:10 Step 1 done: Scaffolded pnpm workspace: packages/core (@notediff/core, TS, vitest smoke test passing) and apps/web (Vite+React, typechecks and builds). Root scripts for build/test/dev/typecheck; README added.
+- 2026-11-26 13:12 Step 2 done: Semantic block parser in packages/core/src/parser.ts (headings, paragraphs, lists, fenced code, tables, blockquotes, hr) with stable ids, line numbers, and 10 unit tests; all 11 core tests pass.
