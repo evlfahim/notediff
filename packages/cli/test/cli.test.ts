@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync, unlinkSync } from "node:fs";
+import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -50,5 +50,33 @@ describe("run", () => {
   });
   it("export without format exits 2", () => {
     expect(run(["export", oldF, newF])).toBe(EXIT_ERROR);
+  });
+});
+
+describe("severity gate", () => {
+  it("exits 3 when severity exceeds --fail-on", () => {
+    const tmp = join(tmpdir(), `notediff-gate-${process.pid}.md`);
+    const tmp2 = join(tmpdir(), `notediff-gate2-${process.pid}.md`);
+    writeFileSync(tmp, "# Title\n\npara\n\n```js\ncode\n```\n");
+    writeFileSync(tmp2, "# Renamed\n\npara\n\n```js\nchanged\n```\n");
+    expect(run(["diff", tmp, tmp2, "--fail-on", "low"])).toBe(3);
+    unlinkSync(tmp); unlinkSync(tmp2);
+  });
+  it("exits 1 when severity is within --fail-on", () => {
+    expect(run(["diff", oldF, newF, "--fail-on", "critical"])).toBe(EXIT_CHANGES);
+  });
+  it("exits 0 when identical and gate passed", () => {
+    expect(run(["diff", sameF, sameF, "--fail-on", "low"])).toBe(EXIT_OK);
+  });
+  it("exits 2 on invalid --fail-on value", () => {
+    expect(run(["diff", oldF, newF, "--fail-on", "bogus"])).toBe(EXIT_ERROR);
+  });
+  it("summary respects the gate", () => {
+    const tmp = join(tmpdir(), `notediff-gate3-${process.pid}.md`);
+    const tmp2 = join(tmpdir(), `notediff-gate4-${process.pid}.md`);
+    writeFileSync(tmp, "# Title\n\npara\n\n```js\ncode\n```\n");
+    writeFileSync(tmp2, "# Renamed\n\npara\n\n```js\nchanged\n```\n");
+    expect(run(["summary", tmp, tmp2, "--fail-on", "low"])).toBe(3);
+    unlinkSync(tmp); unlinkSync(tmp2);
   });
 });

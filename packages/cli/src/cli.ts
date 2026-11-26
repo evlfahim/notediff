@@ -8,12 +8,16 @@ import {
   exportHtml,
   exportMarkdown,
   exportJson,
+  severityExceeds,
+  isSeverity,
   NOTEDIFF_VERSION,
+  type Severity,
 } from "@notediff/core";
 
 export const EXIT_OK = 0; // no changes (or successful export)
 export const EXIT_CHANGES = 1; // changes detected
 export const EXIT_ERROR = 2; // usage / IO error
+export const EXIT_GATE = 3; // severity gate failed
 
 const USAGE = `notediff — semantic Markdown diff
 
@@ -25,7 +29,14 @@ Usage:
   notediff --version
   notediff --help
 
-Exit codes: 0 = no changes / success, 1 = changes detected, 2 = error
+Options:
+  --fail-on <low|medium|high|critical>   Fail (exit 3) if severity exceeds this threshold
+
+Exit codes:
+  0 = no changes / success
+  1 = changes detected (below gate threshold)
+  2 = error (usage / IO)
+  3 = severity gate failed (severity exceeds --fail-on threshold)
 `;
 
 interface Args {
@@ -34,6 +45,7 @@ interface Args {
   newFile?: string;
   format?: string;
   out?: string;
+  failOn?: Severity;
   help: boolean;
   version: boolean;
 }
@@ -56,6 +68,7 @@ export function parseArgs(argv: string[]): Args {
     const a = rest[i];
     if (a === "--format" || a === "-f") args.format = rest[++i];
     else if (a === "--out" || a === "-o") args.out = rest[++i];
+    else if (a === "--fail-on") args.failOn = rest[++i] as Severity;
     else if (a === "--help" || a === "-h") args.help = true;
     else positional.push(a);
   }
@@ -76,8 +89,20 @@ function runDiff(oldText: string, newText: string) {
   return { alignment, summary };
 }
 
-function printDiff(oldText: string, newText: string): number {
+function gateCheck(summary: { severity: Severity }, failOn: Severity | undefined): number | null {
+  if (!failOn) return null;
+  if (!isSeverity(failOn)) throw new Error(`invalid --fail-on severity "${failOn}" (expected low|medium|high|critical)`);
+  if (severityExceeds(summary.severity, failOn)) {
+    process.stderr.write(`notediff: severity "${summary.severity}" exceeds --fail-on "${failOn}"\n`);
+    return EXIT_GATE;
+  }
+  return null;
+}
+
+function printDiff(oldText: string, newText: string, failOn?: Severity): number {
   const { alignment, summary } = runDiff(oldText, newText);
+  const gate = gateCheck(summary, failOn);
+  if (gate !== null) return gate;
   console.log(summary.headline);
   console.log(`Severity: ${summary.severity}`);
   console.log(
@@ -90,8 +115,10 @@ function printDiff(oldText: string, newText: string): number {
   return summary.added + summary.removed + summary.modified > 0 ? EXIT_CHANGES : EXIT_OK;
 }
 
-function printSummary(oldText: string, newText: string): number {
+function printSummary(oldText: string, newText: string, failOn?: Severity): number {
   const { summary } = runDiff(oldText, newText);
+  const gate = gateCheck(summary, failOn);
+  if (gate !== null) return gate;
   for (const p of summary.prose) console.log(p);
   console.log("");
   console.log(`Severity: ${summary.severity}`);
@@ -142,7 +169,7 @@ export function run(argv: string[]): number {
     if (args.command === "diff" || args.command === "summary") {
       const oldText = readInput(args.oldFile);
       const newText = readInput(args.newFile);
-      return args.command === "diff" ? printDiff(oldText, newText) : printSummary(oldText, newText);
+      return args.command === "diff" ? printDiff(oldText, newText, args.failOn) : printSummary(oldText, newText, args.failOn);
     }
     if (args.command === "export") {
       const oldText = readInput(args.oldFile);

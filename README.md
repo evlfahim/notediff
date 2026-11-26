@@ -25,7 +25,18 @@ notediff export old.md new.md --format json -o report.json
 ```
 Run via `pnpm --filter @notediff/cli exec notediff ...` or after `pnpm build`, `node packages/cli/dist/cli.js ...`.
 
-Exit codes: `0` = no changes / success, `1` = changes detected, `2` = error (usage/IO).
+Exit codes:
+- `0` = no changes / success
+- `1` = changes detected (below the severity gate)
+- `2` = error (usage / IO)
+- `3` = severity gate failed (`--fail-on` threshold exceeded)
+
+### Severity gate (CI)
+Use `--fail-on <low|medium|high|critical>` with `diff` or `summary` to fail the build when the overall severity exceeds the threshold:
+```sh
+notediff diff old.md new.md --fail-on high   # exit 3 if severity is high/critical
+```
+Severity is computed from change volume and heading/code impact (low < medium < high < critical). The gate is checked before the diff/summary is printed, so CI logs stay clean.
 
 ## Status
-Steps 1–7 complete (core engine, web UI, export). Step 8: CLI wrapper added.
+Steps 1–8 complete (core engine, web UI, export, CLI). Step 9: severity gate added.

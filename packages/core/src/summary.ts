@@ -146,3 +146,18 @@ export function summarizeAlignment(result: AlignmentResult): SummaryResult {
 
   return { totalBlocks, added, removed, modified, equal, prose, changes, severity, headline };
 }
+
+export const SEVERITY_ORDER: Severity[] = ["low", "medium", "high", "critical"];
+
+export function severityRank(s: Severity): number {
+  return SEVERITY_ORDER.indexOf(s);
+}
+
+/** True when `severity` is worse than (exceeds) `max`. */
+export function severityExceeds(severity: Severity, max: Severity): boolean {
+  return severityRank(severity) > severityRank(max);
+}
+
+export function isSeverity(s: string): s is Severity {
+  return (SEVERITY_ORDER as string[]).includes(s);
+}

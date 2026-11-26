@@ -34,7 +34,7 @@ Obsidian plugin (TypeScript) that imports the same core package; UI reads/writes
 - [x] 6. Build the side-by-side web UI with synchronized scrolling and block highlighting; verify manually on sample fixtures
 - [x] 7. Add export to HTML, Markdown, and JSON with stable block IDs; verify output with tests
 - [x] 8. Add a CLI wrapper (diff/summary/export) with CI-friendly exit codes; test on fixture pairs
-- [ ] 9. Add a breaking-change/severity gate for CI-style use and document exit codes
+- [x] 9. Add a breaking-change/severity gate for CI-style use and document exit codes
 - [ ] 10. Package the core as a reusable library and add an Obsidian plugin skeleton that imports it
 - [ ] 11. Add the Obsidian plugin manifest, styles, and a command to diff the current note against a chosen previous version; verify manually
 - [ ] 12. Write the README with how to run the web app and CLI, how to export reports, and how to package/install the Obsidian plugin
