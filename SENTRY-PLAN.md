@@ -29,7 +29,7 @@ Obsidian plugin (TypeScript) that imports the same core package; UI reads/writes
 - [x] 1. Scaffold a pnpm workspace with packages/core (NoteDiff engine) and apps/web (Vite+React), add vitest, and run a smoke test
 - [x] 2. Implement semantic block parsing for headings, paragraphs, lists, code blocks, tables, blockquotes, and hr, with unit tests
 - [x] 3. Implement LCS block alignment, modification detection, and Jaccard-style similarity scoring, with unit tests
-- [ ] 4. Implement word-level diffs inside modified blocks, with unit tests
+- [x] 4. Implement word-level diffs inside modified blocks, with unit tests
 - [ ] 5. Implement the prose summary generator (added/removed/modified sections, counts, severity), with unit tests
 - [ ] 6. Build the side-by-side web UI with synchronized scrolling and block highlighting; verify manually on sample fixtures
 - [ ] 7. Add export to HTML, Markdown, and JSON with stable block IDs; verify output with tests
