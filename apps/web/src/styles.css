@@ -1,0 +1,6 @@
+:root { font-family: system-ui, sans-serif; color: #1a1a1a; }
+body { margin: 0; background: #fafafa; }
+.app { max-width: 720px; margin: 4rem auto; padding: 0 1.5rem; }
+h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+.tagline { color: #555; margin-top: 0; }
+.status { display: inline-block; padding: 0.4rem 0.8rem; background: #e8f5e9; border-radius: 6px; font-size: 0.9rem; }
