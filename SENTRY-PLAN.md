@@ -37,4 +37,4 @@ Obsidian plugin (TypeScript) that imports the same core package; UI reads/writes
 - [x] 9. Add a breaking-change/severity gate for CI-style use and document exit codes
 - [x] 10. Package the core as a reusable library and add an Obsidian plugin skeleton that imports it
 - [x] 11. Add the Obsidian plugin manifest, styles, and a command to diff the current note against a chosen previous version; verify manually
-- [ ] 12. Write the README with how to run the web app and CLI, how to export reports, and how to package/install the Obsidian plugin
+- [x] 12. Write the README with how to run the web app and CLI, how to export reports, and how to package/install the Obsidian plugin
